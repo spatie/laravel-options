@@ -104,8 +104,8 @@ class ShowHobbitsController{
     public function __invoke(RingBearer $ringBearer){
         return [
             'ring_bearer' => $ringBearer,
-            'hobbit_options' => Options::forEnum(Hobbit::class)
-        ]   
+            'hobbit_options' => Options::forEnum(Hobbit::class),
+        ];
     }
 }
 ```
@@ -310,7 +310,7 @@ Options::forEnum(Hobbit::class, 'hobbitLabels');
 Or use a closure to resolve the label for the enum:
 
 ```php
-Options::forEnum(Hobbit::class, fn(Hobbit $hobbit) => $hobbit->name. ' from the shire'));
+Options::forEnum(Hobbit::class, fn(Hobbit $hobbit) => $hobbit->name. ' from the shire');
 ```
 
 It is possible to filter or reject options using the `only` and `except` methods as such:
@@ -403,7 +403,7 @@ class Wizard extends Model implements Selectable
         return new SelectOption(
             $this->getName(),
             $this->getUuid()
-        )
+        );
     }
 }
 ```
